@@ -1,0 +1,92 @@
+/* Dark "phosphor glow" look. Retheme by changing the six accent/background variables in :root only;
+   app.py overrides them with its teal theme. */
+:root{color-scheme:dark;
+  /* theme: blue. Teal: --a-hi:#d9fbf5 --a:#7fd3c9 --a-deep:#4fb8b0 --bg:#0a171b --panel:#0d1d22 --line:#1c2f35 */
+  --a-hi:#dbe7ff;--a:#8ab4ff;--a-deep:#5b8def;
+  --bg:#0a1020;--panel:#0e1628;--line:#1c2740;
+  --text:#eef2f8;--muted:#8b96ab;--warn:#ff9a8a;--ok:#86e0b2;--r:14px;
+  --edge:0 1px 1px #000d;                        /* 1px dark edge: keeps glyphs sharp inside the haze */
+  --glow:color-mix(in srgb,var(--a) 19%,transparent);
+  --glow-deep:color-mix(in srgb,var(--a-deep) 18%,transparent)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:15px/1.45 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1200px 500px at 15% -10%,color-mix(in srgb,var(--a-deep) 22%,var(--bg)) 0,transparent 60%),var(--bg);background-attachment:fixed}
+a{color:inherit} input,select{accent-color:var(--a)} .muted{color:var(--muted)} .warn{color:var(--warn)} .ok{color:var(--ok)}
+[hidden]{display:none!important}
+
+/* ---- background: drifting glow + film grain (both behind content) ---- */
+body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;filter:blur(30px);animation:drift 40s ease-in-out infinite alternate;
+  background:radial-gradient(35% 30% at 25% 20%,color-mix(in srgb,var(--a-deep) 33%,transparent),transparent 70%),
+    radial-gradient(30% 28% at 80% 10%,color-mix(in srgb,var(--a-deep) 25%,transparent),transparent 70%),
+    radial-gradient(30% 30% at 60% 90%,color-mix(in srgb,var(--a-deep) 20%,transparent),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+
+/* ---- header + brand ---- */
+/* fixed 4rem bar, same in every project whatever sits in the nav */
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:2rem;height:4rem;padding:0 max(2rem,calc((100vw - 76rem)/2 + 2rem));
+  background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 94%,transparent));backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff0a}
+header .status{margin-left:auto} header nav{display:flex;gap:1rem;align-items:center;font-size:.9rem}
+.brand{font-weight:650;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none;color:#f2f6ff;
+  text-shadow:var(--edge),0 0 22px var(--glow),0 0 44px var(--glow-deep)}
+/* gradient text is see-through: never give it a text-shadow (it shows inside the letters); use filter:drop-shadow */
+.brand .mark{display:inline-block;background:linear-gradient(135deg,var(--a-hi),var(--a) 45%,var(--a-deep));-webkit-background-clip:text;background-clip:text;
+  color:transparent;text-shadow:none;filter:drop-shadow(var(--edge)) drop-shadow(0 0 16px color-mix(in srgb,var(--a) 44%,transparent));
+}
+/* subtle jiggle on hover: a small rock back and forth that settles; only the mark moves */
+.brand:hover .mark{animation:jiggle .45s ease-out}
+@keyframes jiggle{20%{rotate:-9deg}40%{rotate:7deg}60%{rotate:-4deg}80%{rotate:2deg}}
+
+/* ---- type ---- */
+main{max-width:76rem;margin:0 auto;padding:2rem 2rem 4rem}
+.eyebrow{font-size:.9rem;margin-bottom:.8rem;color:var(--muted)}
+h1{font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.1;letter-spacing:-.03em;font-weight:650;margin:0 0 1.5rem;text-wrap:balance;
+  color:#f6f9ff;text-shadow:var(--edge),0 0 36px var(--glow)}
+h1 .muted{background:linear-gradient(90deg,#b4bfd4,color-mix(in srgb,var(--a-deep) 45%,#5e6a80));-webkit-background-clip:text;background-clip:text;
+  color:transparent;text-shadow:none;filter:drop-shadow(var(--edge))}
+h2{font-size:1rem;font-weight:600;margin:0 0 1rem}
+
+/* ---- surfaces ---- */
+.panel{border:1px solid #ffffff10;border-radius:var(--r);animation:rise .6s both;
+  background:linear-gradient(180deg,#ffffff09,#ffffff02 40%),var(--panel);box-shadow:inset 0 1px 0 #ffffff12,0 24px 60px -30px #000c}
+.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:.8rem;
+  animation:rise .6s both;animation-delay:calc(var(--i, 0) * 45ms);   /* set style="--i:N" per card for a stagger */
+  background:linear-gradient(180deg,#ffffff08,#ffffff01 50%),var(--panel);box-shadow:inset 0 1px 0 #ffffff10,0 18px 40px -26px #000;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.card:after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-100%);transition:transform .7s;
+  background:linear-gradient(115deg,transparent 35%,#ffffff12 50%,transparent 65%)}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a) 33%,transparent);
+  box-shadow:inset 0 1px 0 #ffffff14,0 26px 44px -22px #000,0 0 36px -12px color-mix(in srgb,var(--a) 40%,transparent)}
+.card:hover:after{transform:translateX(100%)}
+
+/* ---- controls ---- */
+.pill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;
+  padding:.35rem .9rem;font-size:.85rem;color:var(--muted);white-space:nowrap;transition:color .15s,border-color .15s,background .15s,transform .15s,box-shadow .2s}
+.pill:hover{color:var(--text);border-color:color-mix(in srgb,var(--a) 30%,var(--line))}
+.pill.sm{padding:.2rem .7rem;font-size:.8rem}
+.pill.on{background:var(--a);color:var(--bg);border-color:var(--a);box-shadow:0 0 18px color-mix(in srgb,var(--a) 40%,transparent)}
+.pill.danger{color:var(--warn);border-color:transparent} .pill.danger:hover{border-color:var(--warn)}
+.cta{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;font-weight:600;font-size:1.05rem;padding:.9rem 1rem;border-radius:12px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--a-hi) 50%,#fff),var(--a-hi));color:color-mix(in srgb,var(--bg) 80%,var(--a-deep));
+  box-shadow:0 0 2px #fffc,0 0 12px color-mix(in srgb,var(--a) 40%,transparent),0 0 32px color-mix(in srgb,var(--a-deep) 15%,transparent),0 4px 14px #0009;
+  transition:transform .15s,box-shadow .25s}
+.cta:not([disabled]):hover{transform:translateY(-1px);box-shadow:0 0 3px #fff,0 0 16px color-mix(in srgb,var(--a) 60%,transparent),0 0 44px color-mix(in srgb,var(--a-deep) 25%,transparent),0 6px 18px #0009}
+.pill:active,.cta:active{transform:translateY(1px)} .cta[disabled]{opacity:.4;cursor:default}
+/* :where() = zero specificity, so any app rule for a specific input wins */
+:where(textarea,select,input[type=text],input[type=number],input[type=date],input[type=search]){all:unset;box-sizing:border-box;display:block;width:100%;
+  border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;background:var(--bg);color:var(--text)}
+.drop{display:block;border:1.5px dashed color-mix(in srgb,var(--a) 25%,var(--line));border-radius:12px;padding:.9rem;text-align:center;cursor:pointer;
+  font-size:.85rem;color:var(--muted);transition:border-color .2s,box-shadow .2s}
+.drop:hover,.drop.over{border-color:var(--a);color:var(--text);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 8%,transparent),inset 0 0 40px color-mix(in srgb,var(--a) 5%,transparent)}
+.status{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem;font-size:.8rem;color:var(--muted)}
+.status.ok{color:var(--ok);border-color:#2b5a44;text-shadow:var(--edge),0 0 14px #86e0b266} .status.warn{color:var(--warn);border-color:#5a2f2a}
+.status.busy{animation:pulse 1.6s ease-in-out infinite}
+:is(a,button,input,select,textarea,.pill,.cta,.drop):focus-visible{outline:2px solid var(--a);outline-offset:2px}
+
+/* ---- motion ---- */
+@keyframes drift{to{transform:translate3d(4%,3%,0) rotate(6deg) scale(1.05)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes settle{from{opacity:.35;transform:scale(.985)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{box-shadow:0 0 0 4px #86e0b222,0 0 14px #86e0b244}}
+.settle{animation:settle .35s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
