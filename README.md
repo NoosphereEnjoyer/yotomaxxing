@@ -135,3 +135,7 @@ python3 test_fake.py       # end-to-end test against fake login and Yoto servers
 Yoto API details come from https://yoto.dev and the open-source projects
 [yoto-up](https://github.com/xkjq/yoto-up) and [yoto-library](https://github.com/steverice/yoto-library).
 Not affiliated with Yoto.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
