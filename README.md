@@ -13,6 +13,14 @@ audio files into such a playlist:
 
 It's one Python file using only the standard library, plus `ffmpeg`. No database, no build step.
 
+| Your cards | A card's tracks |
+|---|---|
+| ![The home page with three cards](docs/home.png) | ![A card with six chapters, each with its own pixel icon](docs/card.png) |
+| **Card designer** | **Library search** |
+| ![Designing the card front at real size](docs/designer.png) | ![Finding a book in the library by typing a few letters](docs/library.png) |
+
+*(The books, authors and pictures in these screenshots are made up.)*
+
 ## Quick start (on your own computer)
 
 You need [Docker](https://docs.docker.com/get-docker/).
